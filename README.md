@@ -18,7 +18,7 @@ npm run check:public
 npm run preview
 ```
 
-GitHub Actions builds and publishes `main` to https://modalshift.github.io. In repository Settings → Pages, select **GitHub Actions** as the source.
+GitHub Actions builds and publishes `main` to https://modal-shift.ch. In repository Settings → Pages, select **GitHub Actions** as the source and `modal-shift.ch` as the custom domain. The `www` address redirects to the main domain.
 
 Page text is in `src/i18n/landing.ts` and `src/i18n/ui.ts`; newsletter messages are in `src/i18n/newsletter.ts`. The newsletter uses the public Infomaniak webform configuration in `src/lib/signup.ts`. Confirmation email and validation-page templates are managed in Infomaniak.
 

@@ -29,7 +29,7 @@ for (const file of files) {
     if (file.endsWith('.html')) {
       const locale = file === 'index.html' ? 'en' : file.split('/')[0];
       assert(content.includes(`<html lang="${locale}">`), `Wrong language in ${file}`);
-      assert(content.includes(`href="https://modalshift.github.io/${locale === 'en' ? '' : locale + '/'}"`), `Missing canonical in ${file}`);
+      assert(content.includes(`href="https://modal-shift.ch/${locale === 'en' ? '' : locale + '/'}"`), `Missing canonical in ${file}`);
       assert(content.includes('data-schematic-map'), `Missing map in ${file}`);
       assert(!content.includes('design-review-bar'), `Unexpected review navigation in ${file}`);
       for (const language of locales) assert(content.includes(`hreflang="${language}"`), `Missing language alternative in ${file}`);
