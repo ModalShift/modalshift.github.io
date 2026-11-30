@@ -1,0 +1,58 @@
+---
+import '../styles/newsletter.css';
+import { MailCheck } from '@lucide/astro';
+import { landing } from '../i18n/landing';
+import { newsletterCopy } from '../i18n/newsletter';
+import type { Locale } from '../i18n/ui';
+import { getSignupConfig, infomaniakSignup } from '../lib/signup';
+
+interface Props { locale: Locale; appearance: 'prototype' | 'design'; }
+const { locale, appearance } = Astro.props;
+const content = landing[locale];
+const copy = newsletterCopy[locale];
+const config = getSignupConfig(import.meta.env);
+const design = appearance === 'design';
+const id = design ? 'design-email' : 'signup-email';
+---
+
+<form
+  class:list={['newsletter-form', design ? 'design-signup-form' : 'signup-form']}
+  action={config.endpoint}
+  method="post"
+  data-newsletter-provider={config.provider}
+  data-newsletter-messages={JSON.stringify({ networkError: copy.networkError, captchaError: copy.captchaError, unavailable: copy.unavailable, sending: copy.sending })}
+>
+  {Object.entries(config.hiddenFields).map(([name, value]) => <input type="hidden" name={name} value={value} />)}
+  {config.provider === 'infomaniak' && <>
+    <input class="newsletter-honeypot" type="text" name="inf_email_check" autocomplete="off" tabindex="-1" aria-hidden="true" style="display:none" />
+    <input class="newsletter-honeypot" type="text" name="website" autocomplete="off" tabindex="-1" aria-hidden="true" />
+  </>}
+  <fieldset data-newsletter-fields>
+    <label for={id}>{content.email}</label>
+    <div class={design ? 'design-email-row' : 'signup-input-row'}>
+      <input id={id} type="email" name={config.emailField} placeholder={content.emailPlaceholder ?? 'you@example.com'} autocomplete="email" required maxlength="254" aria-describedby={`${id}-privacy ${id}-error`} data-newsletter-email />
+      <button class={!design ? 'btn btn--primary' : undefined} type="submit"><span data-newsletter-button-label>{content.signupTitle}</span>{design && <span aria-hidden="true">↗</span>}</button>
+    </div>
+    <p class="newsletter-privacy" id={`${id}-privacy`}>{copy.privacy}</p>
+    <p class="newsletter-error" id={`${id}-error`} role="alert" data-newsletter-error hidden></p>
+    {config.provider === 'infomaniak' && <altcha-widget
+      hidelogo hidefooter floating
+      challengeurl={infomaniakSignup.challengeUrl}
+      strings={JSON.stringify(copy.captcha)}
+    ></altcha-widget>}
+  </fieldset>
+  <div class="newsletter-success" data-newsletter-success tabindex="-1" role="status" hidden>
+    <div class="newsletter-success-icon" aria-hidden="true"><MailCheck size={32} stroke-width={2} /></div>
+    <p class="newsletter-success-title">{copy.confirmation}</p>
+    <p>{copy.confirmationDetail}</p>
+  </div>
+  {config.provider === 'infomaniak' && <>
+    <noscript><p class="newsletter-error">{copy.javascript}</p></noscript>
+    <script is:inline type="module" src={infomaniakSignup.widgetScript}></script>
+  </>}
+</form>
+
+<script>
+  import { initializeNewsletterForms } from '../lib/newsletter-form';
+  initializeNewsletterForms();
+</script>

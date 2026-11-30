@@ -1,0 +1,11 @@
+---
+interface Props { text: string; class?: string; }
+const { text, class: className } = Astro.props;
+const words = text.split(/\s+/);
+---
+<span class:list={['headline-title', className]}>{words.map((word, index) => <>{index > 0 ? ' ' : ''}<span class="headline-title-word" data-headline-word>{word}</span></>)}</span>
+
+<style>
+  .headline-title { display: block; hyphens: none; overflow-wrap: normal; }
+  .headline-title-word { display: inline-block; white-space: nowrap; }
+</style>

@@ -1,0 +1,21 @@
+---
+import { BuildingComplex, MapPin, Landmark, Earth, ChartNoAxesCombined, Route, Heart, CircleCheckBig, Check, Lightbulb } from '@lucide/astro';
+
+const icons = {
+  employer: BuildingComplex,
+  destinations: MapPin,
+  'public-sector': Landmark,
+  switzerland: Earth,
+  reporting: ChartNoAxesCombined,
+  insights: Lightbulb,
+  mobility: Route,
+  motivation: Heart,
+  everyday: CircleCheckBig,
+  check: Check,
+};
+type IconName = keyof typeof icons;
+interface Props { name: IconName; class?: string; }
+const { name, class: className = 'card-symbol' } = Astro.props;
+const Icon = icons[name];
+---
+<Icon class={className} size={32} stroke-width={2} nonScalingStroke={true} aria-hidden="true" focusable="false" data-icon={name} />

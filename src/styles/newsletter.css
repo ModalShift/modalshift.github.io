@@ -1,0 +1,13 @@
+.newsletter-form [hidden]{display:none!important}
+.newsletter-form .newsletter-honeypot{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.newsletter-form .newsletter-privacy{font-size:12px;line-height:1.65;margin:12px 0 0;max-width:520px}
+.newsletter-form .newsletter-error{font-size:14px;line-height:1.65;font-weight:600;margin:14px 0 0}
+.newsletter-form input[aria-invalid="true"]{outline:2px solid currentColor;outline-offset:2px}
+.newsletter-form[aria-busy="true"] button[type="submit"]{cursor:wait;opacity:.65}
+.newsletter-form .newsletter-success{padding:30px;border:1px solid var(--line,#d8ddd1);border-radius:20px;background:var(--paper,#fff);color:var(--ink,#142f28)}
+.newsletter-form .newsletter-success-icon{display:grid;place-items:center;width:56px;height:56px;margin-bottom:22px;border-radius:14px;background:#dce5d3;color:#142f28}
+.newsletter-form .newsletter-success p{margin:0 0 14px;font-size:15px;line-height:1.7;color:inherit}
+.newsletter-form .newsletter-success .newsletter-success-title{font-weight:750;font-size:clamp(1.35rem,2vw,1.7rem);line-height:1.25;letter-spacing:-.03em}
+.design-momentum .newsletter-form .newsletter-success{border-radius:2px}
+@media(max-width:520px){.newsletter-form .newsletter-success{padding:24px}.newsletter-form .newsletter-success-icon{width:48px;height:48px;margin-bottom:18px}}
+.newsletter-form altcha-widget{--altcha-border-radius:12px;--altcha-color-base:#fff;--altcha-color-text:#142f28;--altcha-color-primary:#007187;--altcha-max-width:100%}

@@ -1,0 +1,111 @@
+---
+import '../styles/site.css';
+import epflLogo from '../assets/EPFL_Logo_184X53.svg?url';
+import CardIcon from './CardIcon.astro';
+import HeadlineTitle from './HeadlineTitle.astro';
+import NewsletterForm from './NewsletterForm.astro';
+import MomentumMap from './MomentumMap.astro';
+import { landing } from '../i18n/landing';
+import { ui, locales, localeList, localePath, defaultLocale, type Locale } from '../i18n/ui';
+
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const content = landing[locale];
+const applicationsHref = '#audiences';
+const approachHref = '#science';
+const words = [...content.words, content.words[0]];
+const audienceIcons = ['employer', 'destinations', 'public-sector'] as const;
+const featureIcons = ['switzerland', 'reporting', 'insights'] as const;
+const humanIcons = ['mobility', 'motivation', 'everyday'] as const;
+const labels = {
+  en: { applications: 'Applications', approach: 'Approach', origin: 'An innovation project from', explore: 'Explore the approach', menu: 'Menu' },
+  fr: { applications: 'Applications', approach: 'Notre approche', origin: 'Une innovation née à l’EPFL', explore: 'Découvrir notre approche', menu: 'Menu' },
+  de: { applications: 'Für wen', approach: 'Unser Ansatz', origin: 'Eine Innovation der EPFL', explore: 'Mehr über unseren Ansatz', menu: 'Menü' },
+  it: { applications: 'Applicazioni', approach: 'Il nostro approccio', origin: 'Un’innovazione nata all’EPFL', explore: 'Scopri il nostro approccio', menu: 'Menu' },
+}[locale];
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={content.description} />
+    {Astro.site && <>
+      <link rel="canonical" href={new URL(localePath(locale), Astro.site)} />
+      {localeList.map((language) => <link rel="alternate" hreflang={language} href={new URL(localePath(language), Astro.site)} />)}
+      <link rel="alternate" hreflang="x-default" href={new URL(localePath(defaultLocale), Astro.site)} />
+    </>}
+    <link rel="icon" href="data:," />
+    <title>Modalshift – mobility intelligence</title>
+  </head>
+  <body class="design-site design-momentum design-momentum-map">
+    <a class="design-skip" href="#main">{labels.explore}</a>
+    <header class="design-header">
+      <a class="design-brand" href="#home">ModalShift<span class="brand-dot" aria-hidden="true"></span></a>
+      <button class="design-menu-toggle" aria-expanded="false" aria-controls="design-menu">{labels.menu}<span aria-hidden="true">＋</span></button>
+      <nav id="design-menu" class="design-menu" aria-label={labels.menu}>
+        <a href={applicationsHref}>{labels.applications}</a><a href={approachHref}>{labels.approach}</a>
+        <div class="design-languages" aria-label={ui[locale].langLabel}>
+          {localeList.map((language) => <a href={localePath(language)} lang={language} aria-current={language === locale ? 'page' : undefined}>{locales[language].code}</a>)}
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="design-hero design-wrap" id="home">
+        <div class="design-hero-copy">
+          <h1 data-rolling-headline><HeadlineTitle text={content.title} /><span class="design-rolling-line design-rolling-line--fixed">
+            <span class="design-for" data-headline-prefix aria-hidden="true">{content.preposition}</span>
+            <span class="design-rolling-window" aria-hidden="true"><span class="design-rolling-track">{words.map((word, index) => <span class="design-word" data-loop-copy={index === 5 || undefined}><span class="design-phrase" data-headline-phrase><span class={`word-${index % 5}`}>{word}</span></span></span>)}</span></span><span class="design-sr-only">{content.preposition} {content.words.join(', ')}.</span>
+          </span></h1>
+          <p class="design-lede">{content.description}</p>
+          <a class="design-text-link" href={applicationsHref}>{labels.applications}<span aria-hidden="true">↘</span></a>
+        </div>
+        <div class="design-hero-art"><MomentumMap locale={locale} /></div>
+      </section>
+
+      <section class="design-applications design-section" id={applicationsHref.slice(1)} aria-labelledby="applications-title">
+        <div class="design-wrap">
+          <div class="design-section-head"><h2 id="applications-title">{content.audiencesTitle}</h2></div>
+            <div class="momentum-application-list">{content.audiences.map((audience, index) => <article class="momentum-application"><div class="momentum-application-heading"><h3>{audience.name}</h3><CardIcon name={audienceIcons[index]} /></div><p>{audience.description}</p></article>)}</div>
+        </div>
+      </section>
+
+      <section class="design-approach design-section" id={approachHref.slice(1)} aria-labelledby="approach-title">
+        <div class="design-wrap">
+          <div class="design-section-head"><h2 id="approach-title">{content.scienceTitle}</h2></div>
+          <div class="design-approach-grid">
+            <div class="design-principles-column">
+              <ul class="design-principles">{content.principles.map((principle) => <li><CardIcon name="check" /><span>{principle}</span></li>)}</ul>
+            </div>
+            <div class="design-features">{content.boxes.map((box, index) => <article class="design-feature"><CardIcon name={featureIcons[index]} /><div><h3>{box.title}</h3><p>{box.description}</p></div></article>)}</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="design-human-content design-section" id="human-factors" aria-labelledby="human-title">
+        <div class="design-wrap">
+          <div class="design-section-head"><h2 id="human-title">{content.humanTitle.split(/(homo economicus)/i).map((part, index) => index === 1 ? <em>{part}</em> : part)}</h2><p class="design-section-intro">{content.humanDescription}</p></div>
+          <div class="design-human-grid">{content.humanCards.map((card, index) => <article class="design-human-card"><CardIcon name={humanIcons[index]} /><h3>{card.title}</h3><p>{card.description}</p></article>)}</div>
+        </div>
+      </section>
+
+      <section class="design-signup design-section" id="updates" aria-labelledby="updates-title">
+        <div class="design-wrap design-signup-grid"><div><h2 id="updates-title">{content.signupTitle}</h2><p>{content.signupDescription}</p></div>
+          <NewsletterForm locale={locale} appearance="design" />
+        </div>
+      </section>
+    </main>
+
+    <footer class="design-footer"><div class="design-wrap"><div class="design-footer-main"><div><a class="design-brand" href="#home">ModalShift<span class="brand-dot" aria-hidden="true"></span></a><p>{ui[locale].footer.tagline}</p></div><nav aria-label={ui[locale].footer.explore}><a href={applicationsHref}>{labels.applications}</a><a href={approachHref}>{labels.approach}</a><a href="#updates">{content.signupTitle}</a></nav><div class="design-epfl"><p>{labels.origin}</p><img src={epflLogo} alt="EPFL" width="184" height="53" loading="lazy" /></div></div><div class="design-footer-legal"><span>© {new Date().getFullYear()} ModalShift.</span><span>{ui[locale].footer.supported}</span></div></div></footer>
+
+    <script>
+      import { fitRollingHeadlines } from '../lib/rolling-headline';
+      fitRollingHeadlines();
+      const toggle = document.querySelector<HTMLButtonElement>('.design-menu-toggle');
+      const menu = document.querySelector<HTMLElement>('.design-menu');
+      toggle?.addEventListener('click', () => { const open = toggle.getAttribute('aria-expanded') !== 'true'; toggle.setAttribute('aria-expanded', String(open)); menu?.classList.toggle('is-open', open); });
+      menu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => { toggle?.setAttribute('aria-expanded', 'false'); menu.classList.remove('is-open'); }));
+    </script>
+  </body>
+</html>

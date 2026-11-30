@@ -1,0 +1,19 @@
+{
+  "palette": {
+    "roads": "#ffffff",
+    "land": "#e5e5e5",
+    "roadOutlines": "#d8d8d8",
+    "labels": "#5a5a5a",
+    "forest": "#d0dbd2",
+    "builtUp": "#d1cbc4",
+    "water": "#b3c2ce",
+    "teal": "#007187",
+    "amber": "#ffac02",
+    "raspberry": "#d81e5b"
+  },
+  "modes": {
+    "bike": "teal",
+    "bus": "amber",
+    "car": "raspberry"
+  }
+}
