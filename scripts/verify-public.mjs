@@ -20,8 +20,10 @@ const sourcePages = await listFiles('src/pages');
 assert.deepEqual(sourcePages, expectedPages.map(file => file.replace(/\.html$/, '.astro')).sort());
 const files = await listFiles('dist');
 assert.deepEqual(files.filter(file => file.endsWith('.html')), expectedPages);
+const publicAssets = new Set(['licenses/lucide.txt', 'favicon.svg', 'favicon.ico']);
+for (const asset of publicAssets) assert(files.includes(asset), `Missing public asset: ${asset}`);
 for (const file of files) {
-  assert(expectedPages.includes(file) || file.startsWith('_astro/') || file === 'licenses/lucide.txt', `Unexpected published file: ${file}`);
+  assert(expectedPages.includes(file) || file.startsWith('_astro/') || publicAssets.has(file), `Unexpected published file: ${file}`);
   assert(!/\.(map|md|mdx|pdf|zip|docx|txt)$/i.test(file) || file === 'licenses/lucide.txt', `Unexpected document: ${file}`);
   if (/\.(html|js|css)$/.test(file)) {
     const content = await readFile(path.join('dist', file), 'utf8');
@@ -31,6 +33,7 @@ for (const file of files) {
       assert(content.includes(`<html lang="${locale}">`), `Wrong language in ${file}`);
       assert(content.includes(`href="https://modal-shift.ch/${locale === 'en' ? '' : locale + '/'}"`), `Missing canonical in ${file}`);
       assert(content.includes('data-schematic-map'), `Missing map in ${file}`);
+      for (const icon of ['favicon.svg', 'favicon.ico']) assert(content.includes(`href="/${icon}"`), `Missing favicon in ${file}`);
       assert(!content.includes('design-review-bar'), `Unexpected review navigation in ${file}`);
       for (const language of locales) assert(content.includes(`hreflang="${language}"`), `Missing language alternative in ${file}`);
     }
