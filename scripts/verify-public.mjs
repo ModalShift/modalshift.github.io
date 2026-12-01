@@ -33,7 +33,7 @@ for (const file of files) {
       assert(content.includes(`<html lang="${locale}">`), `Wrong language in ${file}`);
       assert(content.includes(`href="https://modal-shift.ch/${locale === 'en' ? '' : locale + '/'}"`), `Missing canonical in ${file}`);
       assert(content.includes('data-schematic-map'), `Missing map in ${file}`);
-      for (const icon of ['favicon.svg', 'favicon.ico']) assert(content.includes(`href="/${icon}?v=2"`), `Missing favicon in ${file}`);
+      for (const icon of ['favicon.svg', 'favicon.ico']) assert(content.includes(`href="/${icon}?v=3"`), `Missing favicon in ${file}`);
       assert(!content.includes('design-review-bar'), `Unexpected review navigation in ${file}`);
       for (const language of locales) assert(content.includes(`hreflang="${language}"`), `Missing language alternative in ${file}`);
     }

@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>ModalShift yellow dot</title>
-  <circle cx="32" cy="32" r="24" fill="#FFAC02" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <title>ModalShift yellow dot on dark green</title>
+  <rect width="16" height="16" fill="#142F28" />
+  <circle cx="8" cy="8" r="4" fill="#FFAC02" />
 </svg>
