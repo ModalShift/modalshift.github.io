@@ -3,6 +3,7 @@
 .newsletter-form .newsletter-privacy{font-size:12px;line-height:1.65;margin:12px 0 0;max-width:520px}
 .newsletter-form .newsletter-error{font-size:14px;line-height:1.65;font-weight:600;margin:14px 0 0}
 .newsletter-form input[aria-invalid="true"]{outline:2px solid currentColor;outline-offset:2px}
+.newsletter-form [data-newsletter-email]:focus-visible:not([aria-invalid="true"]){outline:none;box-shadow:inset 0 -2px 0 var(--ink,#142f28)}
 .newsletter-form[aria-busy="true"] button[type="submit"]{cursor:wait;opacity:.65}
 .newsletter-form .newsletter-success{padding:30px;border:1px solid var(--line,#d8ddd1);border-radius:20px;background:var(--paper,#fff);color:var(--ink,#142f28)}
 .newsletter-form .newsletter-success-icon{display:grid;place-items:center;width:56px;height:56px;margin-bottom:22px;border-radius:14px;background:#dce5d3;color:#142f28}
