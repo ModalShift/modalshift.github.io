@@ -22,4 +22,6 @@ GitHub Actions builds and publishes `main` to https://modal-shift.ch. In reposit
 
 Page text is in `src/i18n/landing.ts` and `src/i18n/ui.ts`; newsletter messages are in `src/i18n/newsletter.ts`. The newsletter uses the public Infomaniak webform configuration in `src/lib/signup.ts`. Confirmation email and validation-page templates are managed in Infomaniak.
 
+The map illustration uses the approved Formiga G3 wordmark in `src/assets/formiga-g3.svg`.
+
 Only the four localized homepages are published. Keep private material and account credentials outside this repository. `PUBLIC_` environment values are included in the public build.
