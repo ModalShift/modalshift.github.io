@@ -1,0 +1,17 @@
+---
+import { pictograms, type PictogramName } from '../lib/pictograms';
+interface Props {
+  name: PictogramName;
+  size?: number;
+  class?: string;
+  width?: number;
+  height?: number;
+  x?: number;
+  y?: number;
+  color?: string;
+  style?: string;
+  'data-icon'?: string;
+}
+const { name, size = 24, class: className = '', width = size, height = size, ...attributes } = Astro.props;
+---
+<svg class={`ms-icon ${className}`} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width={width} height={height} fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="2" aria-hidden="true" focusable="false" data-ms-icon={name} {...attributes} set:html={pictograms[name]} />

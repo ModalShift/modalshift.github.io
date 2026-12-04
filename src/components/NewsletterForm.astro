@@ -1,6 +1,6 @@
 ---
 import '../styles/newsletter.css';
-import { MailCheck } from '@lucide/astro';
+import Pictogram from './Pictogram.astro';
 import { landing } from '../i18n/landing';
 import { newsletterCopy } from '../i18n/newsletter';
 import type { Locale } from '../i18n/ui';
@@ -31,7 +31,7 @@ const id = design ? 'design-email' : 'signup-email';
     <label for={id}>{content.email}</label>
     <div class={design ? 'design-email-row' : 'signup-input-row'}>
       <input id={id} type="email" name={config.emailField} placeholder={content.emailPlaceholder ?? 'you@example.com'} autocomplete="email" required maxlength="254" aria-describedby={`${id}-privacy ${id}-error`} data-newsletter-email />
-      <button class={!design ? 'btn btn--primary' : undefined} type="submit"><span data-newsletter-button-label>{content.signupTitle}</span>{design && <span aria-hidden="true">↗</span>}</button>
+      <button class={!design ? 'btn btn--primary' : undefined} type="submit"><span data-newsletter-button-label>{content.signupTitle}</span>{design && <Pictogram name="arrow-up-right" />}</button>
     </div>
     <p class="newsletter-privacy" id={`${id}-privacy`}>{copy.privacy}</p>
     <p class="newsletter-error" id={`${id}-error`} role="alert" data-newsletter-error hidden></p>
@@ -42,7 +42,7 @@ const id = design ? 'design-email' : 'signup-email';
     ></altcha-widget>}
   </fieldset>
   <div class="newsletter-success" data-newsletter-success tabindex="-1" role="status" hidden>
-    <div class="newsletter-success-icon" aria-hidden="true"><MailCheck size={32} stroke-width={2} /></div>
+    <div class="newsletter-success-icon" aria-hidden="true"><Pictogram name="mail" size={32} /></div>
     <p class="newsletter-success-title">{copy.confirmation}</p>
     <p>{copy.confirmationDetail}</p>
   </div>

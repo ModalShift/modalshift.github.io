@@ -1,21 +1,20 @@
 ---
-import { BuildingComplex, MapPin, Landmark, Earth, ChartNoAxesCombined, Route, Heart, CircleCheckBig, Check, Lightbulb } from '@lucide/astro';
+import Pictogram from './Pictogram.astro';
 
 const icons = {
-  employer: BuildingComplex,
-  destinations: MapPin,
-  'public-sector': Landmark,
-  switzerland: Earth,
-  reporting: ChartNoAxesCombined,
-  insights: Lightbulb,
-  mobility: Route,
-  motivation: Heart,
-  everyday: CircleCheckBig,
-  check: Check,
-};
+  employer: 'employer',
+  destinations: 'destination',
+  'public-sector': 'public-sector',
+  switzerland: 'earth',
+  reporting: 'report',
+  insights: 'insight',
+  mobility: 'options',
+  motivation: 'values',
+  everyday: 'result',
+  check: 'check',
+} as const;
 type IconName = keyof typeof icons;
 interface Props { name: IconName; class?: string; }
 const { name, class: className = 'card-symbol' } = Astro.props;
-const Icon = icons[name];
 ---
-<Icon class={className} size={32} stroke-width={2} nonScalingStroke={true} aria-hidden="true" focusable="false" data-icon={name} />
+<Pictogram name={icons[name]} class={className} size={32} data-icon={name} />

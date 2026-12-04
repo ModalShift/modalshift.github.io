@@ -32,3 +32,15 @@
 @media(min-width:1440px){.design-momentum .design-header{padding-inline:max(48px,calc((100% - 1344px)/2))}}
 .design-momentum-map .design-hero-art{width:100%;max-width:560px;height:auto;align-self:center;justify-self:end;overflow:visible;padding-bottom:60px}
 @media(max-width:800px){.design-momentum-map .design-hero-art{width:100%;max-width:560px;height:auto;justify-self:center;margin:28px 0 44px;padding-bottom:0;overflow:visible}}
+
+/* Shared Formiga pictograms, generated from the approved 24 px masters. */
+.design-site{--yellow-light:#f4be77}
+.design-site svg.ms-icon{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:2}
+.design-site .schematic-map-scene [data-ms-icon="destination"]{color:var(--map-label)}
+.design-site .momentum-application-heading>[data-ms-icon="destination"]{color:var(--teal)}
+.design-momentum .design-human-card:first-child>.card-symbol{color:var(--yellow-light)}
+.design-text-link>.ms-icon,.design-email-row button>.ms-icon{width:24px;height:24px;flex-shrink:0}
+.design-menu-toggle>.ms-icon{width:18px;height:18px}
+.design-menu-toggle .menu-close-icon{display:none}
+.design-menu-toggle[aria-expanded="true"] .menu-open-icon{display:none}
+.design-menu-toggle[aria-expanded="true"] .menu-close-icon{display:block}

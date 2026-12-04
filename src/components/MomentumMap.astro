@@ -1,5 +1,5 @@
 ---
-import { Bike, Bus, Car, MapPin } from '@lucide/astro';
+import Pictogram from './Pictogram.astro';
 import formigaLogo from '../assets/formiga-g3.svg?url';
 import mapPalette from '../assets/schematic-map-palette.json';
 import type { Locale } from '../i18n/ui';
@@ -14,9 +14,9 @@ const labels = {
   it: { description: 'Mappa schematica con tre percorsi distinti tra la stessa partenza e destinazione: bici in blu petrolio, trasporti pubblici in giallo e auto in lampone.' },
 }[locale];
 const routes = [
-  { mode: 'bike', colour: p.teal, path: 'M103 260H570', icon: Bike, x: 195, y: 299, joinY: 260 },
-  { mode: 'bus', colour: p.amber, path: 'M90 247V138Q90 116 112 116H254Q276 116 276 138V188Q276 200 288 200H520Q532 200 532 212V238Q532 250 544 250H570', icon: Bus, x: 195, y: 77, joinY: 116 },
-  { mode: 'car', colour: p.raspberry, path: 'M90 273V382Q90 404 112 404H566Q588 404 588 382V278', icon: Car, x: 408, y: 445, joinY: 404 },
+  { mode: 'bike', colour: p.teal, path: 'M103 260H570', x: 195, y: 299, joinY: 260 },
+  { mode: 'bus', colour: p.amber, path: 'M90 247V138Q90 116 112 116H254Q276 116 276 138V188Q276 200 288 200H520Q532 200 532 212V238Q532 250 544 250H570', x: 195, y: 77, joinY: 116 },
+  { mode: 'car', colour: p.raspberry, path: 'M90 273V382Q90 404 112 404H566Q588 404 588 382V278', x: 408, y: 445, joinY: 404 },
 ] as const;
 ---
 
@@ -47,19 +47,18 @@ const routes = [
       <path d="M-20 21H710M-20 497H710M25-20V550M650-20V550M132 295H405M180 116V260M350 260V404M487 260V404" />
     </g>
     {routes.map((route) => <path d={route.path} stroke={route.colour} stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round" data-route-mode={route.mode} />)}
-    <g fill={p.roads} stroke={p.amber} stroke-width="3">
-      <circle cx="200" cy="116" r="5"/><circle cx="394" cy="200" r="5"/><circle cx="510" cy="200" r="5"/>
+    <g color={p.labels}>
+      <Pictogram name="stop" x={188} y={104} size={24} style={`fill:${p.roads}`}/><Pictogram name="stop" x={382} y={188} size={24} style={`fill:${p.roads}`}/><Pictogram name="stop" x={498} y={188} size={24} style={`fill:${p.roads}`}/>
     </g>
     <g fill={p.roads} stroke={p.labels} stroke-width="2.5">
-      <circle cx="90" cy="260" r="13"/>
       <rect x="570" y="242" width="36" height="36" rx="9"/>
     </g>
-    <circle cx="90" cy="260" r="4" fill={p.labels}/>
-    <MapPin x="576" y="248" width="24" height="24" color={p.labels} stroke-width="2" aria-hidden="true" focusable="false" />
+    <Pictogram name="origin" x={74} y={244} size={32} color={p.labels} />
+    <Pictogram name="destination" x={576} y={248} size={24} color={p.labels} />
     {routes.map((route) => <g data-mode-badge={route.mode}>
       <path d={`M${route.x} ${route.y < route.joinY ? route.y + 25 : route.y - 25}V${route.joinY}`} stroke={route.colour} stroke-width="2" opacity=".5" />
-      <circle cx={route.x} cy={route.y} r="25" fill={p.roads} stroke={route.colour} stroke-width="2" />
-      <route.icon x={route.x - 16} y={route.y - 16} width="32" height="32" color={route.colour} stroke-width="2" aria-hidden="true" />
+      <path transform={`translate(${route.x - 25} ${route.y - 25})`} d="M0 25C0 5.5 5.5 0 25 0C44.5 0 50 5.5 50 25C50 44.5 44.5 50 25 50C5.5 50 0 44.5 0 25Z" fill={route.colour} />
+      <Pictogram name={route.mode} x={route.x - 16} y={route.y - 16} size={32} color={route.mode === 'bus' ? '#142F28' : '#FFFFFF'} />
     </g>)}
   </svg>
 </div>

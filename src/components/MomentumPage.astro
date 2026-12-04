@@ -2,6 +2,7 @@
 import '../styles/site.css';
 import epflLogo from '../assets/EPFL_Logo_184X53.svg?url';
 import CardIcon from './CardIcon.astro';
+import Pictogram from './Pictogram.astro';
 import HeadlineTitle from './HeadlineTitle.astro';
 import NewsletterForm from './NewsletterForm.astro';
 import MomentumMap from './MomentumMap.astro';
@@ -43,7 +44,7 @@ const labels = {
     <a class="design-skip" href="#main">{labels.explore}</a>
     <header class="design-header">
       <a class="design-brand" href="#home">ModalShift<span class="brand-dot" aria-hidden="true"></span></a>
-      <button class="design-menu-toggle" aria-expanded="false" aria-controls="design-menu">{labels.menu}<span aria-hidden="true">＋</span></button>
+      <button class="design-menu-toggle" aria-expanded="false" aria-controls="design-menu">{labels.menu}<Pictogram name="plus" class="menu-open-icon" size={18} /><Pictogram name="close" class="menu-close-icon" size={18} /></button>
       <nav id="design-menu" class="design-menu" aria-label={labels.menu}>
         <a href={applicationsHref}>{labels.applications}</a><a href={approachHref}>{labels.approach}</a>
         <div class="design-languages" aria-label={ui[locale].langLabel}>
@@ -60,7 +61,7 @@ const labels = {
             <span class="design-rolling-window" aria-hidden="true"><span class="design-rolling-track">{words.map((word, index) => <span class="design-word" data-loop-copy={index === 5 || undefined}><span class="design-phrase" data-headline-phrase><span class={`word-${index % 5}`}>{word}</span></span></span>)}</span></span><span class="design-sr-only">{content.preposition} {content.words.join(', ')}.</span>
           </span></h1>
           <p class="design-lede">{content.description}</p>
-          <a class="design-text-link" href={applicationsHref}>{labels.applications}<span aria-hidden="true">↘</span></a>
+          <a class="design-text-link" href={applicationsHref}>{labels.applications}<Pictogram name="arrow-down-right" /></a>
         </div>
         <div class="design-hero-art"><MomentumMap locale={locale} /></div>
       </section>
